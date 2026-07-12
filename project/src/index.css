@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-secondary-50 text-secondary-900 dark:bg-secondary-950 dark:text-secondary-100;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary-300 dark:bg-secondary-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-secondary-400 dark:bg-secondary-600;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/80 dark:bg-secondary-900/80 backdrop-blur-xl border border-white/20 dark:border-secondary-800/50;
+  }
+
+  .glass-card {
+    @apply bg-white/70 dark:bg-secondary-900/70 backdrop-blur-xl border border-white/30 dark:border-secondary-700/30 rounded-2xl shadow-xl shadow-black/5 dark:shadow-black/20;
+  }
+
+  .glass-button {
+    @apply bg-white/50 dark:bg-secondary-800/50 backdrop-blur-md border border-white/30 dark:border-secondary-700/30 hover:bg-white/80 dark:hover:bg-secondary-800/80 transition-all duration-300;
+  }
+
+  .gradient-bg {
+    @apply bg-gradient-to-br from-primary-500 via-accent-500 to-primary-600;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-600 via-accent-500 to-primary-500 bg-clip-text text-transparent;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white/50 dark:bg-secondary-800/50 border border-secondary-200 dark:border-secondary-700 rounded-xl focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 outline-none transition-all duration-300 placeholder:text-secondary-400 dark:placeholder:text-secondary-500;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-secondary-100 dark:bg-secondary-800 hover:bg-secondary-200 dark:hover:bg-secondary-700 text-secondary-700 dark:text-secondary-200 font-semibold rounded-xl transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 text-secondary-600 dark:text-secondary-400 hover:text-secondary-900 dark:hover:text-white hover:bg-secondary-100 dark:hover:bg-secondary-800 rounded-lg transition-all duration-200;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-secondary-600 dark:text-secondary-400 hover:text-secondary-900 dark:hover:text-white hover:bg-secondary-100/80 dark:hover:bg-secondary-800/80 transition-all duration-200;
+  }
+
+  .sidebar-item-active {
+    @apply bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 font-medium;
+  }
+
+  .meeting-control {
+    @apply p-4 rounded-full transition-all duration-300 transform hover:scale-110 active:scale-95;
+  }
+
+  .video-tile {
+    @apply relative aspect-video bg-secondary-800 dark:bg-secondary-900 rounded-2xl overflow-hidden border-2 border-transparent hover:border-primary-500/50 transition-all duration-300;
+  }
+
+  .chat-message {
+    @apply px-4 py-2 rounded-2xl max-w-[80%] break-words;
+  }
+
+  .chat-message-own {
+    @apply bg-primary-500 text-white rounded-br-md ml-auto;
+  }
+
+  .chat-message-other {
+    @apply bg-secondary-100 dark:bg-secondary-800 text-secondary-900 dark:text-secondary-100 rounded-bl-md;
+  }
+
+  .whiteboard-tool {
+    @apply p-2 rounded-lg transition-all duration-200 hover:bg-secondary-100 dark:hover:bg-secondary-800;
+  }
+
+  .whiteboard-tool-active {
+    @apply bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400;
+  }
+
+  .tooltip {
+    @apply absolute z-50 px-2 py-1 text-xs font-medium bg-secondary-900 dark:bg-secondary-100 text-white dark:text-secondary-900 rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap;
+  }
+
+  .status-dot {
+    @apply w-2.5 h-2.5 rounded-full border-2 border-white dark:border-secondary-900;
+  }
+
+  .status-online {
+    @apply bg-success-500;
+  }
+
+  .status-offline {
+    @apply bg-secondary-400;
+  }
+
+  .status-away {
+    @apply bg-warning-500;
+  }
+
+  .status-busy {
+    @apply bg-error-500;
+  }
+
+  .notification-badge {
+    @apply absolute -top-1 -right-1 w-5 h-5 bg-error-500 text-white text-xs font-bold rounded-full flex items-center justify-center;
+  }
+
+  .floating-panel {
+    @apply absolute bg-white/95 dark:bg-secondary-900/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-secondary-200/50 dark:border-secondary-700/50;
+  }
+
+  .animate-in {
+    animation: animateIn 0.3s ease-out;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center;
+  }
+
+  .modal-content {
+    @apply bg-white dark:bg-secondary-900 rounded-2xl shadow-2xl max-w-md w-full mx-4 overflow-hidden;
+  }
+}
+
+@layer utilities {
+  .animate-gradient-x {
+    background-size: 200% 200%;
+    animation: gradient-x 3s ease infinite;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes animateIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient-x {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes speaking {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+}
+
+.speaking-indicator {
+  animation: speaking 1s ease-in-out infinite;
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
